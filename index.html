@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,441 +5,190 @@ html
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Егор + Ксюня: Карта наших воспоминаний</title>
   <style>
-    :root {
-      --bg: #161320;
-      --card: #221d33;
-      --accent: #ff5d8f;
-      --accent-soft: #ff8fab;
-      --gold: #ffd166;
-      --text: #f8f7ff;
-      --muted: #b8b2d0;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #2a2145 0%, var(--bg) 70%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 93, 143, 0.16);
-      color: var(--accent-soft);
-      border: 1px solid rgba(255, 93, 143, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: 24px;
-      margin: 0 0 10px;
-      line-height: 1.25;
-    }
-
-    h2 {
-      font-size: 20px;
-      margin: 0 0 8px;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.5;
-      margin: 0 0 18px;
-    }
-
-    .btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), #ff758f);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s;
-      box-shadow: 0 8px 20px rgba(255, 93, 143, 0.3);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: none;
-      margin-top: 10px;
-    }
-
-    /* Прогресс-бар */
-    .progress-wrap {
-      margin-bottom: 18px;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 0.35s ease;
-    }
-
-    /* Карта уровней */
-    .map-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .node {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .node.locked {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .node.active {
-      border-color: var(--accent);
-      background: rgba(255, 93, 143, 0.12);
-    }
-
-    .node.done {
-      border-color: rgba(107, 203, 119, 0.5);
-    }
-
-    .node-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .node-title {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 2px;
-    }
-
-    .node-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Карточка воспоминания */
-    .memory-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .memory-date {
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .memory-emoji {
-      font-size: 46px;
-      margin: 8px 0 12px;
-    }
-
-    /* Мини-игры */
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .quiz-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .quiz-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .catch-area {
-      position: relative;
-      height: 230px;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 16px;
-      overflow: hidden;
-      margin: 12px 0;
-      border: 1px dashed rgba(255, 255, 255, 0.15);
-    }
-
-    .falling-item {
-      position: absolute;
-      font-size: 32px;
-      cursor: pointer;
-      user-select: none;
-      padding: 6px;
-    }
-
-    .tap-heart {
-      font-size: 74px;
-      cursor: pointer;
-      user-select: none;
-      display: inline-block;
-      transition: transform 0.08s;
-      margin: 14px 0;
-    }
-
-    .tap-heart:active {
-      transform: scale(1.25);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    :root { --bg: #161320; --card: #221d33; --accent: #ff5d8f; --accent-soft: #ff8fab; --gold: #ffd166; --text: #f8f7ff; --muted: #b8b2d0; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #2a2145 0%, var(--bg) 70%); color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .app { width: 100%; max-width: 440px; background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); text-align: center; }
+    .badge { display: inline-block; background: rgba(255,93,143,0.16); color: var(--accent-soft); border: 1px solid rgba(255,93,143,0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    h1 { font-size: 24px; margin: 0 0 10px; line-height: 1.25; }
+    h2 { font-size: 20px; margin: 0 0 8px; }
+    p { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
+    .btn { width: 100%; background: linear-gradient(135deg, var(--accent), #ff758f); color: #fff; border: none; border-radius: 14px; padding: 14px 18px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(255,93,143,0.3); }
+    .btn:active { transform: scale(0.97); }
+    .btn-secondary { background: rgba(255,255,255,0.08); box-shadow: none; margin-top: 10px; }
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .progress-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.35s ease; }
+    .map-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; text-align: left; }
+    .node { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 14px; border-radius: 16px; cursor: pointer; }
+    .node.locked { opacity: 0.45; cursor: not-allowed; }
+    .node.active { border-color: var(--accent); background: rgba(255,93,143,0.12); }
+    .node.done { border-color: rgba(107,203,119,0.5); }
+    .node-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .node-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+    .node-sub { font-size: 12px; color: var(--muted); }
+    .memory-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+    .memory-date { font-size: 12px; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .memory-emoji { font-size: 46px; margin: 8px 0 12px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .quiz-btn { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: var(--text); padding: 12px; border-radius: 12px; font-size: 14px; cursor: pointer; text-align: left; }
+    .catch-area { position: relative; height: 220px; background: rgba(0,0,0,0.25); border-radius: 16px; overflow: hidden; margin: 12px 0; border: 1px dashed rgba(255,255,255,0.15); }
+    .falling-item { position: absolute; font-size: 32px; cursor: pointer; user-select: none; padding: 6px; }
+    .tap-heart { font-size: 74px; cursor: pointer; user-select: none; display: inline-block; margin: 14px 0; transition: transform 0.08s; }
+    .tap-heart:active { transform: scale(1.25); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
 <div class="app">
-  <!-- СТАРТОВЫЙ ЭКРАН -->
   <div id="screen-start">
     <div class="badge" id="couple-badge">Егор ❤️ Ксюня</div>
     <h1 id="game-title">Карта наших воспоминаний</h1>
-    <p id="game-subtitle">
-      Небольшое путешествие по нашим моментам. Пройди все точки на карте, чтобы открыть главный сюрприз в конце!
-    </p>
-    <button class="btn" onclick="startGame()">Начать приключение</button>
+    <p id="game-subtitle"></p>
+    <button class="btn" id="btn-start">Начать приключение</button>
   </div>
 
-  <!-- ЭКРАН КАРТЫ -->
   <div id="screen-map" class="hidden">
     <div class="progress-wrap">
-      <div class="progress-info">
-        <span>Прогресс квеста</span>
-        <span id="progress-text">0 / 5</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
+      <div class="progress-info"><span>Прогресс квеста</span><span id="progress-text">0 / 5</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     </div>
     <h2>Наши остановки</h2>
     <p>Нажимай на открытую точку, чтобы вспомнить этот момент</p>
     <div class="map-list" id="map-list"></div>
   </div>
 
-  <!-- ЭКРАН МИНИ-ИГРЫ И ВОСПОМИНАНИЯ -->
   <div id="screen-stage" class="hidden">
-    <div class="badge" id="stage-step">Точка 1 из 5</div>
-    <h2 id="stage-title">Название точки</h2>
+    <div class="badge" id="stage-step"></div>
+    <h2 id="stage-title"></h2>
     <div id="minigame-container"></div>
-
     <div id="memory-reveal" class="hidden">
       <div class="memory-box">
-        <div class="memory-date" id="memory-date">Дата / Период</div>
-        <div class="memory-emoji" id="memory-emoji">✨</div>
-        <p id="memory-text" style="color: #fff; margin-bottom: 0;"></p>
+        <div class="memory-date" id="memory-date"></div>
+        <div class="memory-emoji" id="memory-emoji"></div>
+        <p id="memory-text" style="color:#fff; margin-bottom:0;"></p>
       </div>
-      <button class="btn" onclick="completeStage()">Дальше по карте →</button>
+      <button class="btn" id="btn-next">Дальше по карте →</button>
     </div>
-
-    <button class="btn btn-secondary" onclick="showMap()">Вернуться к карте</button>
+    <button class="btn btn-secondary" id="btn-back">Вернуться к карте</button>
   </div>
 
-  <!-- ФИНАЛЬНЫЙ ЭКРАН -->
   <div id="screen-final" class="hidden">
     <div class="badge">Квест пройден 🎉</div>
-    <div style="font-size: 56px; margin: 10px 0;">💖</div>
-    <h1 id="final-title">Для моей Ксюни</h1>
-    <p id="final-text" style="color: #fff;"></p>
-    <button class="btn" onclick="restartGame()">Пройти ещё раз</button>
+    <div style="font-size:56px; margin:10px 0;">💖</div>
+    <h1 id="final-title"></h1>
+    <p id="final-text" style="color:#fff;"></p>
+    <button class="btn" id="btn-restart">Пройти ещё раз</button>
   </div>
 </div>
 
 <script>
-  // =========================================================================
-  // НАСТРОЙКИ И ВАШИ ВОСПОМИНАНИЯ (РЕДАКТИРУЙТЕ ТОЛЬКО ЭТОТ БЛОК)
-  // =========================================================================
+  // === РЕДАКТИРУЙТЕ ВАШИ ВОСПОМИНАНИЯ ЗДЕСЬ ===
   const GAME_CONFIG = {
     hisName: "Егор",
     herName: "Ксюня",
     title: "Карта наших воспоминаний",
     subtitle: "Ксюня, я собрал для тебя небольшой квест. Пройди все точки на карте, чтобы открыть финальное послание!",
     finalTitle: "Ксюня, ты моё главное воспоминание ❤️",
-    finalText: "Спасибо за каждый момент, который мы уже прожили вместе. Но всё самое крутое у нас ещё впереди! (Здесь можно написать приглашение на свидание или код от подарка).",
-
+    finalText: "Спасибо за каждый момент, который мы уже прожили вместе. Но всё самое крутое у нас ещё впереди!",
     stages: [
       {
-        id: 1,
         icon: "✨",
         mapTitle: "Воспоминание №1: Начало",
         mapSub: "С чего всё началось",
         date: "Шаблон даты №1",
-        memoryText: "Воспоминания: здесь напишите историю вашего знакомства или первой встречи, которая запомнилась больше всего.",
-        gameType: "tap", // Нажать на сердечко 10 раз
-        gamePrompt: "Нажми на сердечко 10 раз, чтобы разблокировать воспоминание!",
+        memoryText: "Воспоминания: здесь напишите историю вашего знакомства.",
+        gameType: "tap",
+        gamePrompt: "Нажми на сердечко 10 раз, чтобы открыть воспоминание!",
         targetTaps: 10
       },
       {
-        id: 2,
         icon: "☕",
         mapTitle: "Воспоминание №2: Первое свидание",
         mapSub: "Тот самый день",
         date: "Шаблон даты №2",
-        memoryText: "Воспоминания: опишите ваше первое свидание, забавную деталь или место, где вы гуляли.",
-        gameType: "quiz", // Мини-викторина
+        memoryText: "Воспоминания: опишите ваше первое свидание или место, где вы гуляли.",
+        gameType: "quiz",
         question: "Мини-вопрос: что самое главное в наших встречах?",
         options: [
           { text: "Вкусный кофе и долгие разговоры", correct: true },
-          { text: "Скучать в телефоне", correct: false },
-          { text: "Куда-то вечно опаздывать", correct: false }
+          { text: "Скучать в телефоне", correct: false }
         ]
       },
       {
-        id: 3,
         icon: "😂",
-        mapTitle: "Воспоминание №3: Наша локальная шутка",
+        mapTitle: "Воспоминание №3: Наша шутка",
         mapSub: "Поймём только мы двое",
         date: "Шаблон даты №3",
-        memoryText: "Воспоминания: впишите сюда вашу любимую шутку, мем или смешной случай, от которого вы оба смеётесь.",
-        gameType: "catch", // Поймать 6 падающих эмодзи
+        memoryText: "Воспоминания: впишите сюда вашу любимую шутку или смешной случай.",
+        gameType: "catch",
         gamePrompt: "Поймай 6 сердечек, чтобы открыть секрет!",
         catchEmoji: "💖",
         targetCatch: 6
       },
       {
-        id: 4,
         icon: "🌙",
         mapTitle: "Воспоминание №4: Особенный момент",
-mapSub: "Вечер, который хочется повторить",
-date: "Шаблон даты №4",
-memoryText: "Воспоминания: расскажите про поездку, прогулку, фильм или вечер, который стал для вас особенным.",
-gameType: "quiz",
-question: "Кто больше всех любит Ксюню?",
-options: [
-{ text: "Конечно же Егор!", correct: true },
-{ text: "Соседский кот", correct: false }
-]
-},
-{
-id: 5,
-icon: "🎁",
-mapTitle: "Воспоминание №5: Наше будущее",
-mapSub: "Финальная точка",
-date: "Сегодня и всегда",
-memoryText: "Воспоминания: напишите здесь о вашей общей мечте, планах на ближайшее время или тёплое признание.",
-gameType: "tap",
-gamePrompt: "Заряди финальное сердечко (15 нажатий)!",
-targetTaps: 15
-}
-]
-};
-// =========================================================================
-let unlockedCount = 1;
-let currentStageIndex = 0;
-let catchInterval = null;
-// Инициализация текстов из конфига
-document.getElementById("couple-badge").textContent = ${GAME_CONFIG.hisName} ❤️ ${GAME_CONFIG.herName};
-document.getElementById("game-title").textContent = GAME_CONFIG.title;
-document.getElementById("game-subtitle").textContent = GAME_CONFIG.subtitle;
-document.getElementById("final-title").textContent = GAME_CONFIG.finalTitle;
-document.getElementById("final-text").textContent = GAME_CONFIG.finalText;
-function switchScreen(screenId) {
-clearInterval(catchInterval);
-["screen-start", "screen-map", "screen-stage", "screen-final"].forEach(id => {
-document.getElementById(id).classList.add("hidden");
-});
-document.getElementById(screenId).classList.remove("hidden");
-}
-function startGame() {
-showMap();
-}
-function showMap() {
-switchScreen("screen-map");
-const total = GAME_CONFIG.stages.length;
-const completed = unlockedCount - 1;
-document.getElementById("progress-text").textContent = ${completed} / ${total};
-document.getElementById("progress-fill").style.width = ${(completed / total) * 100}%;
-const list = document.getElementById("map-list");
-list.innerHTML = "";
-GAME_CONFIG.stages.forEach((stage, index) => {
-const stepNum = index + 1;
-const isDone = stepNum < unlockedCount;
-const isActive = stepNum === unlockedCount;
-const isLocked = stepNum > unlockedCount;
-const div = document.createElement("div");
-div.className = node ${isDone ? "done" : ""} ${isActive ? "active" : ""} ${isLocked ? "locked" : ""};
-div.innerHTML = <div class="node-icon">${isLocked ? "🔒" : stage.icon}</div> <div> <div class="node-title">${stage.mapTitle}</div> <div class="node-sub">${isDone ? "✅ Открыто" : isLocked ? "Пройди предыдущую точку" : stage.mapSub}</div> </div>;
-if (!isLocked) {
-div.onclick = () => openStage(index);
-}
+        mapSub: "Вечер, который хочется повторить",
+        date: "Шаблон даты №4",
+        memoryText: "Воспоминания: расскажите про поездку, прогулку или особенный вечер.",
+        gameType: "quiz",
+        question: "Кто больше всех любит Ксюню?",
+        options: [
+          { text: "Конечно же Егор!", correct: true },
+          { text: "Соседский кот", correct: false }
+        ]
+      },
+      {
+        icon: "🎁",
+        mapTitle: "Воспоминание №5: Наше будущее",
+        mapSub: "Финальная точка",
+        date: "Сегодня и всегда",
+        memoryText: "Воспоминания: напишите здесь о вашей общей мечте или планах.",
+        gameType: "tap",
+        gamePrompt: "Заряди финальное сердечко (15 нажатий)!",
+        targetTaps: 15
+      }
+    ]
+  };
+
+  let unlockedCount = 1;
+  let currentStageIndex = 0;
+  let catchInterval = null;
+
+  document.getElementById("couple-badge").textContent = `${GAME_CONFIG.hisName} ❤️ ${GAME_CONFIG.herName}`;
+  document.getElementById("game-title").textContent = GAME_CONFIG.title;
+  document.getElementById("game-subtitle").textContent = GAME_CONFIG.subtitle;
+  document.getElementById("final-title").textContent = GAME_CONFIG.finalTitle;
+  document.getElementById("final-text").textContent = GAME_CONFIG.finalText;
+
+  function switchScreen(id) {
+    clearInterval(catchInterval);
+    ["screen-start", "screen-map", "screen-stage", "screen-final"].forEach(s => {
+      document.getElementById(s).classList.add("hidden");
+    });
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function showMap() {
+    switchScreen("screen-map");
+    const total = GAME_CONFIG.stages.length;
+    const completed = unlockedCount - 1;
+    document.getElementById("progress-text").textContent = `${completed} / ${total}`;
+    document.getElementById("progress-fill").style.width = `${(completed / total) * 100}%`;
+
+    const list = document.getElementById("map-list");
+    list.innerHTML = "";
+    GAME_CONFIG.stages.forEach((stage, index) => {
+      const step = index + 1;
+      const isDone = step < unlockedCount;
+      const isActive = step === unlockedCount;
+      const isLocked = step > unlockedCount;
+      const div = document.createElement("div");
+      div.className = `node ${isDone ? "done" : ""} ${isActive ? "active" : ""} ${isLocked ? "locked" : ""}`;
+      div.innerHTML = <div class="node-icon">${isLocked ? "🔒" : stage.icon}</div><div><div class="node-title">${stage.mapTitle}</div><div class="node-sub">${isDone ? "✅ Открыто" : isLocked ? "Пройди предыдущую точку" : stage.mapSub}</div></div>;
+if (!isLocked) div.onclick = () => openStage(index);
 list.appendChild(div);
 });
 }
@@ -457,48 +205,54 @@ const gameBox = document.getElementById("minigame-container");
 const memoryBox = document.getElementById("memory-reveal");
 gameBox.innerHTML = "";
 memoryBox.classList.add("hidden");
-// Если этап уже пройден ранее, сразу показываем воспоминание
 if (index + 1 < unlockedCount) {
 memoryBox.classList.remove("hidden");
 return;
 }
 if (stage.gameType === "tap") {
 let taps = 0;
-gameBox.innerHTML = `
-${stage.gamePrompt}
-❤️
-0 / ${stage.targetTaps}
-; document.getElementById("tap-btn").onclick = () => { taps++; document.getElementById("tap-counter").textContent = ${taps} / ${stage.targetTaps}; if (taps >= stage.targetTaps) { revealMemory(); } }; } else if (stage.gameType === "quiz") { gameBox.innerHTML = ${stage.question}; const optsDiv = document.getElementById("quiz-opts"); stage.options.forEach(opt => { const btn = document.createElement("button"); btn.className = "quiz-btn"; btn.textContent = opt.text; btn.onclick = () => { if (opt.correct) { revealMemory(); } else { btn.style.borderColor = "#ff4d4d"; btn.textContent = opt.text + " — попробуй другой вариант 🙂"; } }; optsDiv.appendChild(btn); }); } else if (stage.gameType === "catch") { let caught = 0; gameBox.innerHTML = 
-${stage.gamePrompt}
-Поймано: 0 / ${stage.targetCatch}
-
-`;
+gameBox.innerHTML = <p>${stage.gamePrompt}</p><div class="tap-heart" id="tap-btn">❤️</div><div id="tap-counter" style="font-weight:700; color:var(--gold);">0 / ${stage.targetTaps}</div>;
+document.getElementById("tap-btn").onclick = () => {
+taps++;
+document.getElementById("tap-counter").textContent = ${taps} / ${stage.targetTaps};
+if (taps >= stage.targetTaps) revealMemory();
+};
+} else if (stage.gameType === "quiz") {
+gameBox.innerHTML = <p>${stage.question}</p><div class="quiz-options" id="quiz-opts"></div>;
+const optsDiv = document.getElementById("quiz-opts");
+stage.options.forEach(opt => {
+const btn = document.createElement("button");
+btn.className = "quiz-btn";
+btn.textContent = opt.text;
+btn.onclick = () => {
+if (opt.correct) revealMemory();
+else { btn.style.borderColor = "#ff4d4d"; btn.textContent = opt.text + " — попробуй другой вариант 🙂"; }
+};
+optsDiv.appendChild(btn);
+});
+} else if (stage.gameType === "catch") {
+let caught = 0;
+gameBox.innerHTML = <p>${stage.gamePrompt}</p><div style="font-weight:700; color:var(--gold);" id="catch-score">Поймано: 0 / ${stage.targetCatch}</div><div class="catch-area" id="catch-area"></div>;
 const area = document.getElementById("catch-area");
 catchInterval = setInterval(() => {
 const item = document.createElement("div");
 item.className = "falling-item";
 item.textContent = stage.catchEmoji || "💖";
-item.style.left = Math.random() * 80 + 5 + "%";
+item.style.left = (Math.random() * 80 + 5) + "%";
 item.style.top = "-30px";
 area.appendChild(item);
 let pos = -30;
 const fall = setInterval(() => {
 pos += 4;
 item.style.top = pos + "px";
-if (pos > 240) {
-clearInterval(fall);
-item.remove();
-}
+if (pos > 230) { clearInterval(fall); item.remove(); }
 }, 25);
 item.onpointerdown = () => {
 clearInterval(fall);
 item.remove();
 caught++;
 document.getElementById("catch-score").textContent = Поймано: ${caught} / ${stage.targetCatch};
-if (caught >= stage.targetCatch) {
-clearInterval(catchInterval);
-revealMemory();
-}
+if (caught >= stage.targetCatch) { clearInterval(catchInterval); revealMemory(); }
 };
 }, 650);
 }
@@ -507,17 +261,14 @@ function revealMemory() {
 document.getElementById("minigame-container").innerHTML = "";
 document.getElementById("memory-reveal").classList.remove("hidden");
 }
-function completeStage() {
-if (currentStageIndex + 1 === unlockedCount) {
-unlockedCount++;
-}
-if (unlockedCount > GAME_CONFIG.stages.length) {
-switchScreen("screen-final");
-} else {
-showMap();
-}
-}
-function restartGame() {
+document.getElementById("btn-start").onclick = showMap;
+document.getElementById("btn-back").onclick = showMap;
+document.getElementById("btn-next").onclick = () => {
+if (currentStageIndex + 1 === unlockedCount) unlockedCount++;
+if (unlockedCount > GAME_CONFIG.stages.length) switchScreen("screen-final");
+else showMap();
+};
+document.getElementById("btn-restart").onclick = () => {
 unlockedCount = 1;
 switchScreen("screen-start");
-}
+};
